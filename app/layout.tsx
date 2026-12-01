@@ -11,6 +11,7 @@ import { getLang, getTimeZone } from "@/lib/i18n-server";
 import { listModels } from "@/lib/providers";
 import { SITE } from "@/lib/site";
 import { sttPublic } from "@/lib/transcribe";
+import { livePublic } from "@/lib/voice/live";
 
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -52,7 +53,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {lang === "ar" && <link rel="preload" href="/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />}
       </head>
       <body>
-        <AppProvider lang={lang} tz={await getTimeZone()} user={user ? toPublic(user, readAt) : null} models={await listModels(!!user, lang)} stt={sttPublic()}>{children}<PageView /><ErrorReporter /></AppProvider>
+        <AppProvider lang={lang} tz={await getTimeZone()} user={user ? toPublic(user, readAt) : null} models={await listModels(!!user, lang)} stt={sttPublic()} live={livePublic()}>{children}<PageView /><ErrorReporter /></AppProvider>
       </body>
     </html>
   );

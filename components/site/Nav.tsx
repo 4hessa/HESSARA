@@ -49,7 +49,7 @@ export function LangToggle({ className = "lang" }: { className?: string }) {
 }
 
 function AccountMenu() {
-  const { user, models, t } = useApp();
+  const { user, models, t, live } = useApp();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const router = useRouter();
@@ -87,6 +87,7 @@ function AccountMenu() {
             <span className="t-caption">{t("النموذج المفضل:", "Favourite model:")} {pref ? <bdi>{pref.name}</bdi> : t("لم يُحدَّد", "not set")}</span>
           </div>
           <Link role="menuitem" href="/home"><Icon name="panel" /> {t("لوحتي", "Dashboard")}</Link>
+          {live && <Link role="menuitem" href="/voice"><Icon name="mic" /> {t("المحادثة الصوتية", "Voice conversation")}</Link>}
           <Link role="menuitem" href="/consult"><Icon name="history" /> {t("سجل الاستشارات", "Consultation history")}</Link>
           <Link role="menuitem" href="/consult?saved=1"><Icon name="bookmark" /> {t("المحفوظات", "Saved")}</Link>
           <Link role="menuitem" href="/profile"><Icon name="settings" /> {t("الملف الشخصي والإعدادات", "Profile & settings")}</Link>
@@ -102,7 +103,7 @@ function AccountMenu() {
 }
 
 export function Nav() {
-  const { user, lang, t } = useApp();
+  const { user, lang, t, live } = useApp();
   const pathname = usePathname();
   const router = useRouter();
   const menu = useRef<HTMLDetailsElement>(null);
@@ -145,6 +146,7 @@ export function Nav() {
             {user ? (
               <>
                 <Link href="/home">{t("لوحتي", "Dashboard")}</Link>
+                {live && <Link href="/voice">{t("المحادثة الصوتية", "Voice conversation")}</Link>}
                 <Link href="/profile">{t("الملف الشخصي والإعدادات", "Profile & settings")}</Link>
                 <button type="button" onClick={async () => { await api("/api/auth/logout", { method: "POST" }); router.push("/"); router.refresh(); }}>{t("تسجيل الخروج", "Sign out")}</button>
               </>

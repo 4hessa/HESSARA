@@ -40,6 +40,8 @@ type Ctx = {
   ensureConsent: (kind?: "text" | "voice") => Promise<boolean>;
   /** الإدخال الصوتي مهيّأ على الخادم، واسم الخادم الذي يُرسل إليه التسجيل؛ null إن لم يكن مهيّأً. */
   stt: { host: string } | null;
+  /** المحادثة الصوتية المباشرة مهيّأة على الخادم: اسم خادم الخدمة وحدود الجلسة؛ null إن لم تكن مهيّأة. */
+  live: { host: string; maxSeconds: number; userDaily: number; duplex: boolean } | null;
 };
 const AppCtx = createContext<Ctx | null>(null);
 export const useApp = () => {
@@ -56,7 +58,10 @@ const voiceAcked = () => {
   try { return localStorage.getItem(VOICE_ACK) === "1"; } catch { return false; }
 };
 
-export function AppProvider({ lang, user: u0, models: m0, tz: tz0 = "UTC", stt = null, children }: { lang: Lang; user: PublicUser | null; models: ModelView[]; tz?: string; stt?: { host: string } | null; children: ReactNode }) {
+export function AppProvider({ lang, user: u0, models: m0, tz: tz0 = "UTC", stt = null, live = null, children }: {
+  lang: Lang; user: PublicUser | null; models: ModelView[]; tz?: string; stt?: { host: string } | null;
+  live?: Ctx["live"]; children: ReactNode;
+}) {
   const t = useMemo(() => makeT(lang), [lang]);
   const [tz, setTz] = useState(tz0);
   // منطقة المتصفح الفعلية: تُحفظ في ملف ارتباط ليُنسّق بها الخادم في الزيارات التالية، وتُطبَّق الآن فورًا.
@@ -110,7 +115,7 @@ export function AppProvider({ lang, user: u0, models: m0, tz: tz0 = "UTC", stt =
     resolver.current = null;
   };
 
-  const value = useMemo(() => ({ lang, t, tz, user, setUser, models, setModels, toast, ensureConsent, stt }), [lang, t, tz, user, models, toast, ensureConsent, stt]);
+  const value = useMemo(() => ({ lang, t, tz, user, setUser, models, setModels, toast, ensureConsent, stt, live }), [lang, t, tz, user, models, toast, ensureConsent, stt, live]);
   const voice = consentKind === "voice";
   return (
     <AppCtx.Provider value={value}>

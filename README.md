@@ -101,6 +101,7 @@ scripts/        الاختبار الشامل، التحقق من الفيديو
 | `LLAMA_API_KEY` و`LLAMA_MODEL` و`LLAMA_BASE_URL` | لـ Llama لدى أي مستضيف متوافق مع OpenAI، الثلاثة معًا | كما في Qwen |
 | `WHISPER_API_KEY` و`WHISPER_BASE_URL` و`WHISPER_MODEL` | للإدخال الصوتي، الثلاثة معًا | خدمة تحويل كلام إلى نص متوافقة مع OpenAI (`/audio/transcriptions`)، مثل Whisper لدى Groq. دونها لا يظهر زر الميكروفون. لا يُحفظ التسجيل |
 | `GPTOSS_API_KEY` و`GPTOSS_MODEL` و`GPTOSS_BASE_URL` | لـ GPT-OSS، نموذج OpenAI مفتوح الأوزان، لدى أي مستضيف متوافق مع OpenAI، الثلاثة معًا | لا يمر عبر البوابة؛ يُكتب المعرّف كما يعرضه المستضيف |
+| `QWEN_LIVE_API_KEY` | للمحادثة الصوتية المباشرة (`/voice`) | مفتاح QwenCloud لـ Qwen-Audio-3.1-Live، يبقى على الخادم. دونه لا تظهر روابط المحادثة الصوتية. متغيرات اختيارية: `QWEN_LIVE_URL` و`QWEN_LIVE_SESSION_MODEL` و`QWEN_LIVE_VOICE` و`QWEN_LIVE_MAX_SECONDS` (180) و`QWEN_LIVE_USER_DAILY` (5) و`QWEN_LIVE_PLATFORM_DAILY` (40). التفاصيل والتكلفة في [docs/VOICE-LIVE.md](docs/VOICE-LIVE.md) |
 
 مسار البث يطلب مدة قصوى 300 ثانية (`maxDuration`). هذه القيمة لم يُتحقق منها مقابل حدود خطة الاستضافة؛ إن رُفض النشر بسببها فاخفضها في `app/api/consultations/[id]/messages/route.ts`.
 
@@ -122,6 +123,7 @@ npm run art -- path/to/masters
 ## التوثيق
 
 - [نظام التصميم](docs/DESIGN-SYSTEM.md)
+- [المحادثة الصوتية المباشرة: التحقق من الوثائق والإعداد والحدود](docs/VOICE-LIVE.md)
 - [تعديلات المحتوى على الموقع المرجعي وأسبابها](docs/CONTENT-CHANGES.md)
 - [البنية وخريطة الصفحات](docs/ARCHITECTURE.md)
 - [الحالة: التكاملات، المكتبة، الاختبارات، القيود](docs/STATUS.md)

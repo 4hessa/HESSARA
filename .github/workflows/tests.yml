@@ -1,5 +1,5 @@
 # يشغّل كل اختبارات المشروع على كل طلب دمج إلى الفرع الرئيسي وبعد كل دمج فيه، قبل أن يصل أي تغيير إلى الزوار.
-# - tests: الأنواع والوحدات والبناء والاختبار الشامل (SQLite و PostgreSQL) ومسار النماذج اللغوية، على Node 22
+# - tests: الأنواع والوحدات والبناء والاختبار الشامل (SQLite و PostgreSQL) ومسار النماذج اللغوية والمحادثة الصوتية المباشرة، على Node 22
 #   (أدنى إصدار مدعوم في engines) وعلى Node 26 (إصدار الموقع المنشور على Vercel).
 # - browsers: الاختبار الشامل نفسه على محرك Safari (WebKit) ومحرك Firefox.
 # لمنع الدمج حين يفشل: من إعدادات المستودع، Rules (أو Branches)، قاعدة للفرع main تشترط نجاح هذه الفحوص.
@@ -63,6 +63,9 @@ jobs:
 
       - name: Language-model path against a mock provider
         run: npm run e2e:llm
+
+      - name: Live voice against a mock QwenCloud
+        run: npm run e2e:voice
 
       - name: Keep the screenshots when a test fails
         if: failure()
