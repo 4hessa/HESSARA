@@ -158,6 +158,7 @@ It is meant for university students, researchers, software developers, AI engine
 - The text of your consultations and their answers, reviews, favourites, and preferences.
 - Your ratings of answers, and the reason if you choose one from the list.
 - A daily count of your calls to real AI models, to apply the daily limit.
+- A daily count of your live voice sessions, to apply their limit.
 - How many times each page was opened each day, with no visitor identifier: no address and no cookie. Nothing is counted when your browser asks sites not to track it.
 - Your answers to the usability questionnaire, if you choose to fill it in. The project owner sees them only aggregated with others, without your name or email.
 - Technical errors: when something fails on the server or in your browser, the type of error, a cleaned message, and the page template are counted per day, with no visitor identifier and no text you wrote. They are deleted after 30 days.
@@ -174,12 +175,13 @@ In the platform's database on its server. Each account's consultations are isola
 - The demo engine and the rule-based reviewer run on the platform's server and send nothing out.
 - Video thumbnails load directly from YouTube's servers when you open HESSARA Media, and on your dashboard if you have saved videos or switched on video suggestions.
 - If you use voice input, your recording is sent to a speech-to-text service (currently Groq) and comes back as text for you to review before sending. The platform does not keep the recording, and the text is kept only if you send it in a consultation. Your consent is asked before the first recording.
+- If you use the live voice conversation, your voice streams from your browser directly to QwenCloud (in its Singapore region by default) for the whole session and is processed under its policies; the assistant's voice and the conversation transcript come back. The audio does not pass through the platform's server; the transcript passes through it on its way to your page and is not stored. The transcript stays on your page until you leave it, and is saved as a file only if you download it. When the assistant delegates an analysis task, a summary of the conversation is sent to the language model you chose. Your consent is asked before the first session, and your browser asks for microphone permission.
 - If you create a share link for a consultation, anyone with the link can read that consultation and its reviews, without your name or email, until you stop sharing it.
 
 ## Cookies and local storage
 
 - A session cookie that JavaScript cannot read, a cookie for your theme, a cookie for your language, and a cookie with your time zone so that times are shown in your local time.
-- The browser's local storage holds the break-reminder timer, whether you have dismissed the getting-started card, whether you have accepted the voice-input notice, and a temporary draft of your consultation while you sign in.
+- The browser's local storage holds the break-reminder timer, whether you have dismissed the getting-started card, whether you have accepted the voice-input and live voice notices, and a temporary draft of your consultation while you sign in.
 
 ## Your rights
 
@@ -201,6 +203,7 @@ In the platform's database on its server. Each account's consultations are isola
 - نصوص استشاراتك وإجاباتها والمراجعات والمفضلات والتفضيلات.
 - تقييمك للإجابات، وسبب التقييم إن اخترته من القائمة.
 - عدد استدعاءاتك اليومية لنماذج الذكاء الاصطناعي الحقيقية، لتطبيق الحد اليومي.
+- عدد جلساتك الصوتية المباشرة في اليوم، لتطبيق حدها.
 - عدد مرات فتح كل صفحة في كل يوم، دون أي معرّف للزائر: لا عنوان ولا ملف ارتباط. ولا يُحتسب شيء إن طلب متصفحك من المواقع عدم تتبّعه.
 - إجاباتك عن استبيان سهولة الاستخدام إن اخترت ملأه. لا يراها صاحب المشروع إلا مجمّعة مع غيرها، دون اسمك أو بريدك.
 - الأخطاء التقنية: حين يتعطل شيء في الخادم أو في متصفحك يُحصى في كل يوم نوع الخطأ ورسالته بعد تنقيتها وقالب الصفحة، دون أي معرّف للزائر ودون أي نص كتبته. تُحذف بعد ٣٠ يومًا.
@@ -217,12 +220,13 @@ In the platform's database on its server. Each account's consultations are isola
 - المحرك التجريبي والمراجع القاعدي يعملان على خادم المنصة ولا يرسلان شيئًا إلى الخارج.
 - الصور المصغّرة للفيديوهات تُحمَّل من خوادم يوتيوب مباشرة عند فتح ميديا هسّارة، وفي لوحتك إن حفظت فيديوهات أو فعّلت اقتراحها.
 - إن استخدمت الإدخال الصوتي، يُرسَل تسجيلك إلى خدمة لتحويل الكلام إلى نص (Groq حاليًا)، ويعود نصًّا تراجعه قبل الإرسال. لا تحفظ المنصة التسجيل، ولا يُحفظ النص إلا إن أرسلته ضمن استشارة. تُطلب موافقتك قبل أول تسجيل.
+- إن استخدمت المحادثة الصوتية المباشرة، يُبث صوتك من متصفحك مباشرة إلى خدمة QwenCloud (منطقة سنغافورة في الإعداد الافتراضي) طوال الجلسة، وتعالجه وفق سياساتها، ويعود صوت المساعد ونص المحادثة. لا يمرّ الصوت بخادم المنصة، ويمرّ النص به في طريقه إلى صفحتك دون أن يُحفظ. يبقى النص في صفحتك حتى تغادرها، ولا يُحفظ ملفًا إلا إن نزّلته. وحين يفوّض المساعد مهمة تحليل، يُرسَل ملخص المحادثة إلى النموذج اللغوي الذي اخترته. تُطلب موافقتك قبل أول جلسة، ويطلب متصفحك إذن الميكروفون.
 - إن أنشأت رابط مشاركة لاستشارة، يستطيع كل من يملك الرابط قراءة تلك الاستشارة ومراجعاتها، دون اسمك أو بريدك، حتى توقف المشاركة.
 
 ## ملفات الارتباط والتخزين المحلي
 
 - ملف ارتباط للجلسة لا يقرؤه JavaScript، وآخر لتفضيل المظهر، وثالث للغة الواجهة، ورابع بمنطقتك الزمنية لعرض الأوقات بتوقيتك.
-- يُستخدم التخزين المحلي في المتصفح لمؤقت تذكير الاستراحة، ولتذكّر إخفائك لوحة البداية وموافقتك على تنبيه الإدخال الصوتي، ولحفظ مسودة استشارتك مؤقتًا أثناء تسجيل الدخول.
+- يُستخدم التخزين المحلي في المتصفح لمؤقت تذكير الاستراحة، ولتذكّر إخفائك لوحة البداية وموافقتك على تنبيهَي الإدخال الصوتي والمحادثة الصوتية المباشرة، ولحفظ مسودة استشارتك مؤقتًا أثناء تسجيل الدخول.
 
 ## حقوقك
 

@@ -592,6 +592,20 @@ try {
   check("الإدخال الصوتي: صيغة غير صوتية مرفوضة (415)", notAudio.status() === 415);
   const tooBig = await vctx.request.post(BASE + "/api/transcribe", { multipart: { audio: { name: "big.webm", mimeType: "audio/webm", buffer: Buffer.alloc(4_100_000, 1) } } });
   check("الإدخال الصوتي: تسجيل أكبر من الحد مرفوض (413)", tooBig.status() === 413);
+  // المحادثة الصوتية المباشرة غير مهيّأة في هذا الاختبار (لا QWEN_LIVE_API_KEY): الصفحة تقول ذلك وتقترح البديل،
+  // والمسار يرد 404، ولا رابط لها في القائمة ولا في اللوحة. الجلسة الفعلية يغطيها scripts/e2e-voice.mjs.
+  const lvp = await vctx.newPage();
+  await lvp.goto(BASE + "/voice");
+  const liveText = await lvp.locator("main").innerText();
+  check("المحادثة الصوتية غير المهيّأة: الصفحة تقول ذلك وتقترح الكتابة أو الإملاء",
+    liveText.includes("غير مهيّأة على الخادم") && liveText.includes("إملاؤها") && (await lvp.getByRole("button", { name: "ابدأ المحادثة الصوتية" }).count()) === 0);
+  check("المحادثة الصوتية غير المهيّأة: اسم متغير البيئة لا يظهر لغير المشرف", !liveText.includes("QWEN_LIVE_API_KEY"));
+  await axe(lvp, "المحادثة الصوتية غير المهيّأة");
+  const liveOff = await vctx.request.post(BASE + "/api/voice/live", { data: { sdp: "v=0" } });
+  check("المحادثة الصوتية غير المهيّأة: المسار يرد 404 برسالة واضحة", liveOff.status() === 404 && (await liveOff.json()).error.includes("غير مهيّأة"));
+  await lvp.goto(BASE + "/home");
+  check("المحادثة الصوتية غير المهيّأة: لا رابط لها في اللوحة ولا في القائمة", (await lvp.locator('a[href="/voice"]').count()) === 0);
+  await lvp.close();
   await vctx.close();
   // صفحة الإحصاءات: لصاحب المشروع فقط
   check("إحصاءات المنصة غير موجودة لغير صاحب المشروع (404)", (await ctx.request.get(BASE + "/admin")).status() === 404);

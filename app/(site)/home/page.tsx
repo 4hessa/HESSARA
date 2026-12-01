@@ -16,6 +16,7 @@ import { all, type ConsultRow } from "@/lib/db";
 import { requireUser } from "@/lib/guard";
 import { makeT } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n-server";
+import { livePublic } from "@/lib/voice/live";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = makeT(await getLang());
@@ -32,6 +33,7 @@ export default async function Home() {
     { label: t("نقد فكرة أو قرار", "Critique an idea or decision"), href: "/lab", icon: "lab" },
     { label: t("بناء خطة مشروع", "Build a project plan"), href: "/consult/new?agent=planning", icon: "route" },
     { label: t("استشارة بحثية", "A research consultation"), href: "/consult/new?agent=research", icon: "flask" },
+    ...(livePublic() ? [{ label: t("محادثة صوتية مباشرة", "A live voice conversation"), href: "/voice", icon: "mic" }] : []),
   ];
   const modelName = (id: string | null) => { const d = modelById(id); return d ? localizeModel(d, lang).name : ""; };
   const recent = await all<ConsultRow>("SELECT * FROM consultations WHERE user_id = ? ORDER BY updated_at DESC LIMIT 5", user.id);

@@ -527,6 +527,7 @@ If you believe you have found a security issue, please use the [contact page](/c
 - A demo engine answers when no real model is confirmed working, and each of its answers says so.
 - A daily limit for each user, and one shared daily cap for the whole platform, keep the cost of real model calls bounded.
 - Optional voice input: a recording of up to two minutes is turned into text by a speech-to-text service (Whisper on Groq), and the user reviews the text before sending. The recording is not stored, and it has its own consent and daily limits.
+- Optional live voice conversation (Qwen-Audio-3.1-Live from QwenCloud): audio flows in both directions directly between the browser and QwenCloud over WebRTC. The server keeps the key and the control connection, relays the live transcript, and runs the tasks the voice model delegates with HESSARA's own agents and models while the conversation continues. Nothing is stored, and each session has a maximum length, its own consent and daily limits.
 
 ## Agents
 
@@ -596,6 +597,7 @@ Each of the six agents is a written playbook on top of a general model, not a se
 - يجيب محرك تجريبي حين لا يوجد نموذج حقيقي مؤكَّد العمل، وكل إجابة منه تقول ذلك.
 - حد يومي لكل مستخدم، وسقف يومي واحد للمنصة كلها، يُبقيان كلفة استدعاء النماذج الحقيقية محدودة.
 - إدخال صوتي اختياري: تسجيل حتى دقيقتين تحوّله خدمة لتحويل الكلام إلى نص (Whisper لدى Groq)، ويراجع المستخدم النص قبل الإرسال. لا يُحفظ التسجيل، وله موافقة وحدود يومية خاصة به.
+- محادثة صوتية مباشرة اختيارية (Qwen-Audio-3.1-Live من QwenCloud): يمرّ الصوت في الاتجاهين مباشرة بين المتصفح و QwenCloud عبر WebRTC. يحفظ الخادم المفتاح ويمسك اتصال التحكم، وينقل النص المتزامن، وينفّذ المهام التي يفوّضها النموذج الصوتي بوكلاء هسّارة ونماذجها بينما يستمر الحديث. لا يُحفظ شيء، وللجلسة مدة قصوى وموافقة وحدود يومية خاصة بها.
 
 ## الوكلاء
 
